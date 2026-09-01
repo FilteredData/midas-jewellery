@@ -1,0 +1,37 @@
+.card {
+  display: grid;
+  min-width: 0;
+  gap: 0.7rem;
+}
+
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--clr-product-bg);
+}
+
+.image {
+  object-fit: contain;
+  padding: 0.45rem;
+  transition: transform 280ms ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.45rem;
+}
+
+.info h2 {
+  margin: 0;
+  color: var(--clr-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}

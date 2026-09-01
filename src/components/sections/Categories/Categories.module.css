@@ -1,0 +1,28 @@
+.section {
+  background: var(--clr-surface);
+  padding-block: 2.25rem;
+}
+
+.header {
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--clr-text-light);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: repeat(3, auto);
+  }
+}

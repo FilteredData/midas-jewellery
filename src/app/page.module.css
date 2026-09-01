@@ -1,8 +1,195 @@
 .main {
   min-height: 100vh;
+  background: var(--clr-background);
+  padding-block: 3rem 6rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 4rem;
+  color: var(--clr-text-light);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  transition: color var(--transition);
+}
+
+.breadcrumb a:hover {
+  color: var(--clr-accent);
+}
+
+.hero {
   display: grid;
-  place-content: center;
-  gap: 1rem;
-  padding: 2rem;
-  text-align: center;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--clr-text-light);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+.description {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--clr-text-light);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* COLLECTION SUB-NAVIGATION */
+
+.collectionNav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(0 0 0 / 7%);
+}
+
+.collectionLink {
+  position: relative;
+  color: var(--clr-text-light);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+
+.collectionLink:hover {
+  color: var(--clr-text);
+}
+
+.activeCollection {
+  color: var(--clr-text);
+}
+
+.activeCollection::after {
+  position: absolute;
+  right: 0;
+  bottom: -1.05rem;
+  left: 0;
+  height: 2px;
+  background: var(--clr-accent);
+  content: "";
+}
+
+.count {
+  margin-bottom: 1.25rem;
+  color: var(--clr-text-light);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1rem;
+}
+
+.etsy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 6rem;
+  padding-block: 2rem;
+  border-block: 1px solid rgb(0 0 0 / 8%);
+}
+
+.etsy p {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.etsy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--clr-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.etsy a span {
+  transition: transform var(--transition);
+}
+
+.etsy a:hover span {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .main {
+    padding-block: 2rem 4rem;
+  }
+
+  .breadcrumb {
+    margin-bottom: 2.5rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .collectionNav {
+    gap: 1.25rem;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+  }
+
+  .collectionNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .collectionLink {
+    flex: 0 0 auto;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.75rem;
+  }
+
+  .etsy {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 4rem;
+  }
 }

@@ -1,19 +1,43 @@
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { Heading } from "@/components/ui/Heading";
-import { Section } from "@/components/ui/Section";
-import styles from "./page.module.css";
+import { Footer } from "@/components/layout/Header/Footer";
+import { Header } from "@/components/layout/Header";
+import { Advantages } from "@/components/sections/Advantages";
+import { Categories } from "@/components/sections/Categories";
+import { FAQ } from "@/components/sections/FAQ/FAQ";
+import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
+import { Hero } from "@/components/sections/Hero";
+import { Reviews } from "@/components/sections/Reviews";
+import { Reveal } from "@/components/ui/Reveal";
 
 export default function Home() {
   return (
-    <main className={styles.main}>
-      <Section>
-        <Container>
-          <Heading as="h1">Midas Jewellery</Heading>
-          <p>Website coming soon.</p>
-          <Button href="#">Explore the collection</Button>
-        </Container>
-      </Section>
-    </main>
+    <>
+      <Header />
+
+      <main>
+<Hero />
+
+<Reveal>
+  <Categories />
+</Reveal>
+
+
+  <FeaturedProducts />
+
+
+<Reveal>
+  <Advantages />
+</Reveal>
+
+<Reveal>
+  <Reviews />
+</Reveal>
+
+<Reveal>
+  <FAQ />
+</Reveal>
+      </main>
+
+      <Footer />
+    </>
   );
 }

@@ -1,0 +1,242 @@
+.hero {
+  overflow: hidden;
+  background: #292927;
+  color: #f4f1ea;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns:
+    minmax(15rem, 0.95fr)
+    minmax(25rem, 1.5fr)
+    minmax(15rem, 0.9fr);
+  min-height: 46rem;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  padding-block: 5rem;
+}
+
+.left,
+.right {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(4.2rem, 6.2vw, 7rem);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+}
+
+.description {
+  max-width: 24rem;
+  margin: 1.75rem 0 0;
+  color: rgb(244 241 234 / 78%);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* PRODUCT DISPLAY */
+
+.visual {
+  position: relative;
+  min-height: 35rem;
+  isolation: isolate;
+}
+
+/* Warm, subtle gold circle */
+.visual::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(201 154 57 / 7%);
+  content: "";
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Necklace — top and centered */
+.mainProduct {
+  position: absolute;
+  z-index: 1;
+  top: 4%;
+  left: 50%;
+  width: 54%;
+  height: 52%;
+  overflow: hidden;
+  background: var(--clr-product-bg);
+  transform: translateX(-50%);
+}
+
+/* Ring — lower-left, pulled toward center */
+.accentProduct {
+  position: absolute;
+  z-index: 1;
+  bottom: 8%;
+  left: 6%;
+  width: 30%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--clr-product-bg);
+}
+
+/* Earrings — lower-right, pulled toward center */
+.secondaryProduct {
+  position: absolute;
+  z-index: 1;
+  right: 6%;
+  bottom: 8%;
+  width: 32%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--clr-product-bg);
+}
+
+.productImage {
+  object-fit: contain;
+  padding: 0.25rem;
+  transition: transform 280ms ease;
+}
+
+.mainProduct:hover .productImage,
+.accentProduct:hover .productImage,
+.secondaryProduct:hover .productImage {
+  transform: scale(1.025);
+}
+
+/* RIGHT SIDE */
+
+.right {
+  align-self: end;
+  padding-bottom: 2rem;
+}
+
+.brandMark {
+  position: absolute;
+  right: -2rem;
+  bottom: 7rem;
+  width: 15rem;
+  aspect-ratio: 1;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.brandImage {
+  object-fit: contain;
+  transform: rotate(-28deg);
+}
+
+.right .description {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    min-height: auto;
+  }
+
+  .visual {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: min(100%, 44rem);
+    min-height: 31rem;
+    margin-inline: auto;
+  }
+
+  .visual::before {
+    width: 76%;
+  }
+
+  .mainProduct {
+    top: 3%;
+    width: 52%;
+    height: 50%;
+  }
+
+  .accentProduct {
+    bottom: 7%;
+    left: 7%;
+    width: 29%;
+  }
+
+  .secondaryProduct {
+    right: 7%;
+    bottom: 7%;
+    width: 31%;
+  }
+
+  .right {
+    align-self: center;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 4rem;
+  }
+
+  .title {
+    font-size: clamp(3.75rem, 17vw, 5.5rem);
+  }
+
+  .visual {
+    width: 100%;
+    min-height: 27rem;
+    margin-inline: 0;
+  }
+
+  .visual::before {
+    width: 82%;
+  }
+
+  .mainProduct {
+    top: 2%;
+    width: 58%;
+    height: 49%;
+  }
+
+  .accentProduct {
+    bottom: 8%;
+    left: 7%;
+    width: 32%;
+  }
+
+  .secondaryProduct {
+    right: 7%;
+    bottom: 8%;
+    width: 34%;
+  }
+
+  .right {
+    padding-bottom: 0;
+  }
+
+  .brandMark {
+    right: 0;
+    bottom: 2rem;
+    width: 10rem;
+  }
+}
