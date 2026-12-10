@@ -30,7 +30,10 @@ export function FeaturedProducts() {
   const [orderedProducts, setOrderedProducts] = useState(products);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  // Shuffle after mount so the server and first client render match;
+  // calling Math.random() during render would cause a hydration mismatch.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOrderedProducts(shuffleProducts(products));
   }, []);
 
@@ -48,6 +51,10 @@ export function FeaturedProducts() {
 
     return () => window.clearInterval(interval);
   }, [orderedProducts.length]);
+
+  if (orderedProducts.length === 0) {
+    return null;
+  }
 
   const visibleProducts = Array.from(
     { length: VISIBLE_PRODUCTS + 1 },
