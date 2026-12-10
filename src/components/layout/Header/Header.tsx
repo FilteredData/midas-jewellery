@@ -22,7 +22,7 @@ export function Header() {
         <a href="/" className={styles.brand}>
           <Image
             src="/images/branding/logo-borderless.png"
-            alt="Midas Jewellery"
+            alt=""
             width={42}
             height={42}
             className={styles.logo}

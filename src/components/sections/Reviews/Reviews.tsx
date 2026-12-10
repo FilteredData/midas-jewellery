@@ -19,6 +19,7 @@ export function Reviews() {
             <article key={review.id} className={styles.card}>
               <div
                 className={styles.rating}
+                role="img"
                 aria-label={`${review.rating} out of 5 stars`}
               >
                 {"★".repeat(review.rating)}

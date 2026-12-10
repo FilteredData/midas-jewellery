@@ -59,11 +59,11 @@ export default async function CollectionPage({
 
       <main className={styles.main}>
         <Container>
-          <div className={styles.breadcrumb}>
+          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <span>/</span>
-            <span>{collection.title}</span>
-          </div>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{collection.title}</span>
+          </nav>
 
           <header className={styles.hero}>
             <div>
