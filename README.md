@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Midas Jewellery
 
-## Getting Started
+A catalogue website for Midas, a brand of handcrafted jewellery made in Greece. It presents the brand, the four jewellery collections and the information a customer needs before buying on Etsy.
 
-First, run the development server:
+Built with Next.js (App Router), React and TypeScript, styled with CSS Modules.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Home page** with a hero, category grid, an auto-advancing featured products strip, the shop's advantages, customer reviews and an FAQ.
+- **Four collection pages** (`/collections/rings`, `/earrings`, `/necklaces`, `/bracelets`) generated at build time from a single route with `generateStaticParams`. Each page has its own title and description, and unknown collections return a 404.
+- **Responsive layouts** for desktop, tablet and mobile.
+- **Reduced-motion support**: the scroll reveal and carousel slide animations are turned off for `prefers-reduced-motion`. Revealed sections also stay visible when JavaScript is disabled.
+- **Images and fonts** delivered through `next/image` and `next/font` (Inter).
+
+## Implementation notes
+
+- **Server Components by default.** Only two components run in the browser: `FeaturedProducts`, which needs a timer and state, and `Reveal`, which uses an `IntersectionObserver`. `Reveal` receives server-rendered sections as `children`, so wrapping a section doesn't turn it into client code.
+- **Content is separate from the UI.** Text, products, collections, reviews and FAQs live in typed modules in `src/data`, so components only handle layout.
+- **The featured products are shuffled after mount**, not during render. A random order during render would differ between the server and the browser and cause a hydration mismatch.
+- **Small shared UI primitives** (`Container`, `Section`, `Heading`, `Button`) keep spacing and typography consistent without a component library.
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx                 Root layout, font and default metadata
+    page.tsx                   Home page
+    collections/[category]/    Statically generated collection pages
+    globals.css                Design tokens and base styles
+  components/
+    layout/                    Header and Footer
+    sections/                  Home page sections (Hero, Categories, FAQ, ...)
+    ui/                        Reusable building blocks (Button, Container, Reveal, ...)
+  data/                        Typed site content
+public/images/                 Branding, category and product photos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requires Node.js 20.9 or later.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm ci
+npm run dev
+```
 
-## Learn More
+Then open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+| Script              | Purpose                          |
+| ------------------- | -------------------------------- |
+| `npm run dev`       | Start the development server     |
+| `npm run build`     | Create a production build        |
+| `npm start`         | Serve the production build       |
+| `npm run lint`      | Run ESLint                       |
+| `npm run typecheck` | Run the TypeScript compiler      |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The build downloads the Inter font from Google Fonts through `next/font/google`, so it needs network access.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Demo content and known limitations
 
-## Deploy on Vercel
+This is a portfolio project. Some content is still placeholder material waiting for confirmation from the brand:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- The Etsy, Instagram and product links point to `#`.
+- The reviews use generic attribution, and the first FAQ answer is a placeholder.
+- The contact email has not been confirmed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Known limitations:
+
+- The main section navigation is hidden on screens 800px wide and below. There is no mobile menu yet.
+- The header's section links (Collections, About, Reviews, FAQ) only work on the home page.
+- The featured products strip advances every four seconds and has no pause control, including under reduced motion.
+- Some small gold and grey text doesn't meet the WCAG AA contrast ratio.
