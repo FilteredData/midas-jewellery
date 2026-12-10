@@ -5,10 +5,10 @@ import { Container } from "@/components/ui/Container";
 import styles from "./Header.module.css";
 
 const navigation = [
-  { label: "Collections", href: "#collections" },
-  { label: "About", href: "#about" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Collections", href: "/#collections" },
+  { label: "About", href: "/#about" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export function Header() {
@@ -36,6 +36,9 @@ export function Header() {
           <ul className={styles.navigation}>
             {navigation.map((item) => (
               <li key={item.href}>
+                {/* Plain anchors keep the browser's native same-page
+                    scrolling on the home page. */}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                 <a href={item.href}>{item.label}</a>
               </li>
             ))}

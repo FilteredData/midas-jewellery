@@ -68,6 +68,5 @@ This is a portfolio project. Some content is still placeholder material waiting 
 Known limitations:
 
 - The main section navigation is hidden on screens 800px wide and below. There is no mobile menu yet.
-- The header's section links (Collections, About, Reviews, FAQ) only work on the home page.
 - The featured products strip advances every four seconds and has no pause control, including under reduced motion.
 - Some small gold and grey text doesn't meet the WCAG AA contrast ratio.
