@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -23,6 +24,22 @@ export function generateStaticParams() {
   return collectionSlugs.map((category) => ({
     category,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: CollectionPageProps): Promise<Metadata> {
+  const { category } = await params;
+  const collection = getCollection(category);
+
+  if (!collection) {
+    return {};
+  }
+
+  return {
+    title: collection.title,
+    description: collection.description,
+  };
 }
 
 export default async function CollectionPage({

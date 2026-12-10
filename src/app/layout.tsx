@@ -8,7 +8,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Midas Jewellery",
+  title: {
+    default: "Midas Jewellery",
+    template: "%s | Midas Jewellery",
+  },
   description:
     "Handcrafted jewellery, bespoke designs and timeless pieces made in Greece.",
 };
