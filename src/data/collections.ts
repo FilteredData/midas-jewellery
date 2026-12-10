@@ -20,10 +20,16 @@ function createProducts(
   return Array.from({ length: count }, (_, index) => {
     const number = index + 1;
 
+    const isPngEarring =
+      prefix === "Earring" &&
+      (number === 17 || number === 18);
+
+    const extension = isPngEarring ? "png" : "jpg";
+
     return {
       id: `${prefix.toLowerCase()}-${number}`,
       name: `${label} ${number}`,
-      image: `/images/products/${prefix}${number}.jpg`,
+      image: `/images/products/${prefix}${number}.${extension}`,
       href: "#",
     };
   });
