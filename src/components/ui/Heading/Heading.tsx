@@ -10,7 +10,7 @@ type HeadingProps = {
 
 export function Heading({
   children,
-  as:Tag = "h2",
+  as: Tag = "h2",
   align = "left",
   className = "",
 }: HeadingProps) {

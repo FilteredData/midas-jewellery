@@ -1,22 +1,17 @@
-export type CollectionProduct = {
-  id: string;
-  name: string;
-  image: string;
-  href: string;
-};
+import type { Product } from "./products";
 
 export type Collection = {
   slug: string;
   title: string;
   description: string;
-  products: CollectionProduct[];
+  products: Product[];
 };
 
 function createProducts(
   prefix: string,
   label: string,
   count: number
-): CollectionProduct[] {
+): Product[] {
   return Array.from({ length: count }, (_, index) => {
     const number = index + 1;
 

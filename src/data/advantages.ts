@@ -2,6 +2,7 @@ export type Advantage = {
   id: string;
   title: string;
   description: string;
+  highlighted?: boolean;
 };
 
 export const advantages: Advantage[] = [
@@ -22,6 +23,7 @@ export const advantages: Advantage[] = [
     title: "Secure Payment",
     description:
       "Every transaction is protected, giving you peace of mind from checkout to delivery.",
+    highlighted: true,
   },
   {
     id: "returns",

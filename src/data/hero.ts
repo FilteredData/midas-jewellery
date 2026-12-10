@@ -1,5 +1,5 @@
 export const heroContent = {
- eyebrow: "Minimalism • Elegance • Geometry",
+  eyebrow: "Minimalism • Elegance • Geometry",
 
   title: {
     lineOne: "miDaS",

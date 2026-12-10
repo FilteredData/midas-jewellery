@@ -16,17 +16,17 @@ export function Advantages() {
         </header>
 
         <div className={styles.grid}>
-          {advantages.map((advantage, index) => (
+          {advantages.map((advantage) => (
             <article
               key={advantage.id}
               className={`${styles.card} ${
-                index === 2 ? styles.highlighted : ""
+                advantage.highlighted ? styles.highlighted : ""
               }`.trim()}
             >
               <h3>{advantage.title}</h3>
               <p>{advantage.description}</p>
 
-              {index === 2 && (
+              {advantage.highlighted && (
                 <Button href="#" className={styles.button}>
                   SHOP NOW
                 </Button>
