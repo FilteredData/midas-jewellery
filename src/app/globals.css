@@ -1,7 +1,7 @@
 :root {
-  --clr-background: #YOUR_HEX_HERE;
-  --clr-surface: #YOUR_HEX_HERE;
-  --clr-product-bg: #YOUR_HEX_HERE;
+  --clr-background: transparent;
+  --clr-surface: transparent;
+  --clr-product-bg: transparent;
 
   --clr-dark: #292927;
   --clr-text: #1d1d1b;
