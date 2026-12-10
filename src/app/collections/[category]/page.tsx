@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import {
   collections,
   collectionSlugs,
+  getCollection,
 } from "@/data/collections";
 
 import styles from "./page.module.css";
@@ -29,7 +30,7 @@ export default async function CollectionPage({
 }: CollectionPageProps) {
   const { category } = await params;
 
-  const collection = collections[category];
+  const collection = getCollection(category);
 
   if (!collection) {
     notFound();

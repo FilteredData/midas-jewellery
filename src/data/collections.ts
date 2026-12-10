@@ -70,3 +70,7 @@ export const collections: Record<string, Collection> = {
 };
 
 export const collectionSlugs = Object.keys(collections);
+
+export function getCollection(slug: string): Collection | undefined {
+  return Object.hasOwn(collections, slug) ? collections[slug] : undefined;
+}
