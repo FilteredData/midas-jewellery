@@ -14,7 +14,7 @@ export function Button({
   variant = "primary",
   className = "",
 }: ButtonProps) {
-  const classes = `${styles.button} ${styles[variant]} ${className}`.trim();
+  const classes = `${styles.button} ${styles[variant] ?? ""} ${className}`.trim();
 
   if (href) {
     return (
