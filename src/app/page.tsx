@@ -1,8 +1,8 @@
-import { Footer } from "@/components/layout/Header/Footer";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Advantages } from "@/components/sections/Advantages";
 import { Categories } from "@/components/sections/Categories";
-import { FAQ } from "@/components/sections/FAQ/FAQ";
+import { FAQ } from "@/components/sections/FAQ";
 import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
 import { Hero } from "@/components/sections/Hero";
 import { Reviews } from "@/components/sections/Reviews";
@@ -14,27 +14,25 @@ export default function Home() {
       <Header />
 
       <main>
-<Hero />
+        <Hero />
 
-<Reveal>
-  <Categories />
-</Reveal>
+        <Reveal>
+          <Categories />
+        </Reveal>
 
+        <FeaturedProducts />
 
-  <FeaturedProducts />
+        <Reveal>
+          <Advantages />
+        </Reveal>
 
+        <Reveal>
+          <Reviews />
+        </Reveal>
 
-<Reveal>
-  <Advantages />
-</Reveal>
-
-<Reveal>
-  <Reviews />
-</Reveal>
-
-<Reveal>
-  <FAQ />
-</Reveal>
+        <Reveal>
+          <FAQ />
+        </Reveal>
       </main>
 
       <Footer />

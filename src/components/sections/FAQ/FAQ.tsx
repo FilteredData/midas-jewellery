@@ -1,8 +1,9 @@
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { faqItems } from "@/data/faq";
+
 import styles from "./FAQ.module.css";
-import { faqItems } from "@/data/Faq";
 
 export function FAQ() {
   return (
